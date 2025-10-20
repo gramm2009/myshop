@@ -1,26 +1,66 @@
-import React from 'react';
+import React, { useContext, useState, useMemo, useCallback } from 'react';
 import logo from './logo.svg';
+import Card from "./Components/Card"
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+interface Product {
+	brandName: string;
+	categoryName: string;
+	id: number;
+	price: number;
+	productName: string;
+}
+
+function App () {
+	const [ products, setProducts ] = useState<Product[]>( [] );
+
+	const getProduct = useCallback( () => {
+		fetch( 'http://localhost:5168/api/product/getProduct' )
+			.then( res => {
+				console.log( "res:", res );
+
+				if ( !res.ok ) {
+					throw new Error( 'Network response was not ok' );
+				}
+				return res.json();
+			} )
+			.then( data => {
+				setProducts( data );
+			} )
+			.catch( error => {
+				console.error( 'Error fetching products:', error );
+			} );
+
+	}, [] );
+
+	return (
+		<div className="App">
+			<header className="App-header">
+				<button
+					onClick={ getProduct }
+				>
+					GetProduct
+				</button>
+
+
+				{ products.length > 0 &&
+					products.map( product => {
+						return (
+							<Card
+								key={ product.id }
+								id={ product.id }
+								productName={ product.productName }
+								price={ product.price }
+								brandName={ product.brandName }
+								categoryName={ product.categoryName }
+							/> )
+					} )
+				}
+
+
+			</header>
+		</div>
+	);
 }
 
 export default App;
