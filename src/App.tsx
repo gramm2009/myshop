@@ -16,7 +16,7 @@ function App () {
 
 	const getProduct = useCallback( () => {
 		// fetch( 'http://localhost:5168/api/product/getProduct' ) 
-		fetch( 'https://myshop-backend-production-ec1c.up.railway.app' )
+		fetch( 'https://myshop-backend-production-ec1c.up.railway.app/api/product/getProduct' )
 			.then( res => {
 				console.log( "res:", res );
 
