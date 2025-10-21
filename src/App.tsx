@@ -15,7 +15,7 @@ function App () {
 	const [ products, setProducts ] = useState<Product[]>( [] );
 
 	const getProduct = useCallback( () => {
-		// fetch( 'http://localhost:5168/api/product/getProduct' )
+		// fetch( 'http://localhost:5168/api/product/getProduct' ) 
 		fetch( 'https://myshop-backend-production-ec1c.up.railway.app' )
 			.then( res => {
 				console.log( "res:", res );
